@@ -1,15 +1,17 @@
 
 # How to make Premiere enabled framework from fresh tk-framework-adobe
 
-1. Get original sources of **tk-framework-adobe** and apply some minor changes.
+1. Get original sources of **tk-framework-adobe** and [apply some minor changes](#enable-premiere).
 
-1. Generate _code-signing certificate_.
+1. Generate [code-signing certificate](#generate-certificate).
 
-1. Build and sign **com.sg.basic.adobe.zxp** file.
+1. [Build and sign](#build-and-sign) **com.sg.basic.adobe.zxp** file.
 
-1. Use patched **tk-framework-adobe** as an alternative framework for Shotgun.
+1. Use patched **tk-framework-adobe** as an [alternative framework](#alternative-framework) for Shotgun.
 
-# How to enable Premiere Pro CC
+[Additional info](#additional-info)
+
+# <a name="enable-premiere"/>How to enable Premiere Pro CC
 
 1. Clone https://github.com/shotgunsoftware/tk-framework-adobe and rename it to **tk-framework-adobe-ppro**.
 
@@ -49,7 +51,7 @@
 
 **Warning**: Don't break the syntax of javascript.
 
-# How to generate code-signing certificate
+# <a name="generate-certificate"/>How to generate code-signing certificate
 
 1. Download `ZXPSignCMD`:
 
@@ -61,7 +63,7 @@
 
    For details, see: https://github.com/Adobe-CEP/Getting-Started-guides/tree/master/Package%20Distribute%20Install
 
-# How to build and sign **zxp** Adobe extension
+# <a name="build-and-sign"/>How to build and sign **zxp** Adobe extension
 
 1. Go to **tk-framework-adobe-ppro/dev**.
 
@@ -82,13 +84,13 @@
     ```
 1. Run `make sign`
 
-# How to verify validity of signed zxp
-
-`ZXPSignCmd -verify com.sg.basic.adobe.zxp -certinfo`
-
-# How to upload to Shotgun
+# <a name="alternative-framework"/>How to upload to Shotgun
 
 unfinished
+
+# <a name="additional-info"/>How to verify validity of signed zxp
+
+`ZXPSignCmd -verify com.sg.basic.adobe.zxp -certinfo`
 
 # How to examine which tk-framework-adobe is used
 
@@ -114,7 +116,7 @@ unfinished
 
 3. Insert `LogLevel 6` into each key above.
 
-# How to use com.sg.basic.adobe.zxp without signing
+# How to use com.sg.basic.adobe.zxp without code-signing
 
 **WARNING**: Only for testing.
 
