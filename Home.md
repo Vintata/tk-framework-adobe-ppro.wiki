@@ -45,8 +45,20 @@
 11. Open **js/shotgun/panel.js** and insert the following into `const _make_persistent = function(persistent) {`
 
 ```javascript
-    } else if (_cs_interface.getApplicationID() == "PPRO") {
-        app_name = "Premiere";
+    const _make_persistent = function(persistent) {
+
+        // Premiere Pro has its own way to specify persistence
+        if (_cs_interface.getApplicationID() == "PPRO") {
+            _cs_interface.evalScript(
+                "app.setExtensionPersistent('"
+                + _cs_interface.getExtensionID()
+                + "',"
+                + (persistent ? 1 : 0)
+                + ")",
+              function(){}
+            );
+            return true;
+        }
 ```
 
 **Warning**: Don't break the syntax of javascript.
