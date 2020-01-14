@@ -42,7 +42,7 @@
 	return true;
     }
 ```
-11. Open **js/shotgun/panel.js** and insert the following into `const _make_persistent = function(persistent) {`
+1. Open **js/shotgun/panel.js** and insert the following into `const _make_persistent = function(persistent) {`
 
 ```javascript
     const _make_persistent = function(persistent) {
