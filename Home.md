@@ -1,3 +1,6 @@
+# WARNING
+
+Check current **tk-core** version! It must be at least **0.18.164**
 
 # How to make Premiere enabled framework from fresh tk-framework-adobe
 
